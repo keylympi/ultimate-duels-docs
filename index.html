@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UltimateDuels Documentation</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0e12;
+    --surface: #13151b;
+    --surface2: #1a1d26;
+    --border: #252833;
+    --accent: #f5a623;
+    --accent2: #4fc3f7;
+    --accent3: #a78bfa;
+    --red: #f87171;
+    --green: #4ade80;
+    --text: #e2e4ed;
+    --muted: #6b7280;
+    --code-bg: #0a0b0e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* Layout */
+  .layout { display: flex; min-height: 100vh; }
+
+  nav {
+    width: 260px;
+    min-width: 260px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+
+  nav::-webkit-scrollbar { width: 4px; }
+  nav::-webkit-scrollbar-track { background: transparent; }
+  nav::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  .nav-brand {
+    padding: 24px 20px 16px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-brand .plugin-name {
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+  }
+
+  .nav-brand .version {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .nav-section { padding: 16px 0 8px; }
+
+  .nav-section-label {
+    padding: 4px 20px 6px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+  }
+
+  nav a {
+    display: block;
+    padding: 7px 20px;
+    color: #8b90a0;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.15s;
+    border-left: 2px solid transparent;
+  }
+
+  nav a:hover {
+    color: var(--text);
+    background: var(--surface2);
+    border-left-color: var(--accent);
+  }
+
+  main {
+    flex: 1;
+    padding: 48px 64px;
+    max-width: 960px;
+  }
+
+  /* Hero */
+  .hero {
+    margin-bottom: 64px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    background: rgba(245, 166, 35, 0.1);
+    border: 1px solid rgba(245, 166, 35, 0.25);
+    padding: 4px 12px;
+    border-radius: 3px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #fff 40%, #f5a623);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero p {
+    font-size: 16px;
+    color: #8b90a0;
+    max-width: 600px;
+    margin-bottom: 28px;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .hero-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .hero-meta-item .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* Sections */
+  section { margin-bottom: 56px; }
+
+  h2 {
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  h2::before {
+    content: '';
+    display: inline-block;
+    width: 3px;
+    height: 26px;
+    background: var(--accent);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent2);
+    margin: 28px 0 12px;
+    font-family: 'JetBrains Mono', monospace;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    margin: 20px 0 8px;
+  }
+
+  p { margin-bottom: 12px; color: #a0a5b5; }
+
+  /* Callout boxes */
+  .callout {
+    border-radius: 6px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    border-left: 3px solid;
+    font-size: 14px;
+  }
+
+  .callout.warning {
+    background: rgba(248, 113, 113, 0.07);
+    border-color: var(--red);
+    color: #fca5a5;
+  }
+
+  .callout.info {
+    background: rgba(79, 195, 247, 0.07);
+    border-color: var(--accent2);
+    color: #93d5f5;
+  }
+
+  .callout.tip {
+    background: rgba(74, 222, 128, 0.07);
+    border-color: var(--green);
+    color: #86efac;
+  }
+
+  .callout.bug {
+    background: rgba(167, 139, 250, 0.07);
+    border-color: var(--accent3);
+    color: #c4b5fd;
+  }
+
+  .callout strong {
+    font-weight: 700;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* Code */
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    padding: 2px 6px;
+    border-radius: 3px;
+    color: #f0c27a;
+  }
+
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin: 16px 0;
+    overflow-x: auto;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  pre .comment { color: #4b5563; }
+  pre .key { color: #4fc3f7; }
+  pre .val { color: #86efac; }
+  pre .str { color: #f0c27a; }
+  pre .cmd { color: #f5a623; }
+  pre .arg { color: #c4b5fd; }
+  pre .desc { color: #6b7280; }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin: 20px 0; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+
+  thead tr {
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  thead th {
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background 0.1s;
+  }
+
+  tbody tr:hover { background: var(--surface2); }
+
+  td {
+    padding: 11px 16px;
+    color: #a0a5b5;
+    vertical-align: top;
+  }
+
+  td:first-child {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  td code { font-size: 12px; }
+
+  /* Badge */
+  .badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-left: 8px;
+  }
+
+  .badge.op { background: rgba(248,113,113,0.15); color: var(--red); }
+  .badge.player { background: rgba(74,222,128,0.15); color: var(--green); }
+  .badge.default { background: rgba(79,195,247,0.15); color: var(--accent2); }
+
+  /* Divider */
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 40px 0;
+  }
+
+  /* Two column */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 20px 0;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+  }
+
+  .card h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+    margin-top: 0;
+  }
+
+  .card p { font-size: 13px; margin: 0; }
+
+  /* Known bugs */
+  .bug-card {
+    background: var(--surface);
+    border: 1px solid rgba(167,139,250,0.3);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin: 16px 0;
+  }
+
+  .bug-card .bug-title {
+    font-weight: 700;
+    color: var(--accent3);
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+
+  .bug-card .bug-body {
+    color: #a0a5b5;
+    font-size: 13.5px;
+    margin-bottom: 10px;
+  }
+
+  .bug-card .bug-workaround {
+    background: rgba(167,139,250,0.08);
+    border-radius: 4px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #c4b5fd;
+  }
+
+  /* Step list */
+  .steps { counter-reset: step; list-style: none; margin: 16px 0; }
+
+  .steps li {
+    counter-increment: step;
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+    align-items: flex-start;
+  }
+
+  .steps li::before {
+    content: counter(step);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    background: rgba(245,166,35,0.15);
+    border: 1px solid rgba(245,166,35,0.4);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 4px;
+    margin-top: 2px;
+  }
+
+  .steps li .step-body { flex: 1; }
+  .steps li .step-body p { margin: 0; font-size: 14px; }
+
+  /* Anchor offset for sticky nav */
+  [id]::before {
+    content: '';
+    display: block;
+    height: 80px;
+    margin-top: -80px;
+    visibility: hidden;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="plugin-name">UltimateDuels</div>
+    <div class="version">v5.9.0 · Paper 1.21.x</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Overview</div>
+    <a href="#intro">Introduction</a>
+    <a href="#install">Installation</a>
+    <a href="#dependencies">Dependencies</a>
+    <a href="#file-structure">File Structure</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Configuration</div>
+    <a href="#config-general">General</a>
+    <a href="#config-database">Database</a>
+    <a href="#config-lobby">Lobby</a>
+    <a href="#config-duels">Duels</a>
+    <a href="#config-queue">Queue</a>
+    <a href="#config-ffa">FFA</a>
+    <a href="#config-arenas-cfg">Arenas</a>
+    <a href="#config-scoreboard">Scoreboard</a>
+    <a href="#config-health">Health Display</a>
+    <a href="#config-sounds">Sounds</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Setup Guides</div>
+    <a href="#guide-kits">Creating Kits</a>
+    <a href="#guide-arenas">Creating Arenas</a>
+    <a href="#guide-ffa">Setting Up FFA</a>
+    <a href="#guide-lobby">Lobby Setup</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Commands</div>
+    <a href="#cmd-duel">Duel Commands</a>
+    <a href="#cmd-party">Party Commands</a>
+    <a href="#cmd-ffa">FFA Commands</a>
+    <a href="#cmd-queue">Queue Commands</a>
+    <a href="#cmd-kit">Kit Commands</a>
+    <a href="#cmd-arena">Arena Commands</a>
+    <a href="#cmd-admin">Admin Commands</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Reference</div>
+    <a href="#permissions">Permissions</a>
+    <a href="#placeholders">PlaceholderAPI</a>
+    <a href="#arena-types">Arena Types</a>
+    <a href="#known-bugs">Known Bugs</a>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-tag">Community Documentation</div>
+    <h1>UltimateDuels</h1>
+    <p>A competitive dueling plugin for Paper 1.21.x. Supports 1v1 duels, multi-round matches, party duels, FFA arenas, queues, custom kits, spectating, stats, and scoreboards.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><span class="dot"></span>Version 5.9.0</div>
+      <div class="hero-meta-item"><span class="dot"></span>Paper 1.21.x</div>
+      <div class="hero-meta-item"><span class="dot"></span>Author: geturplugins</div>
+      <div class="hero-meta-item"><span class="dot"></span>Soft-depends: WorldEdit / FAWE, PlaceholderAPI</div>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <section id="intro">
+    <h2>Introduction</h2>
+    <p>UltimateDuels is a fully-featured PvP dueling plugin. Players can challenge each other directly with <code>/duel</code>, queue for kit-based matchmaking, join FFA arenas, or fight in party scrimmages. All game state is managed per-arena; arenas are restored via WorldEdit/FAWE schematics after each match.</p>
+
+    <div class="two-col">
+      <div class="card">
+        <h4>1v1 Duels</h4>
+        <p>Send a request with <code>/duel &lt;player&gt; [kit]</code>. Supports multi-round matches with Best-of or Play-All win conditions.</p>
+      </div>
+      <div class="card">
+        <h4>FFA Arenas</h4>
+        <p>Per-kit free-for-all arenas with kill rewards, respawn options, stats tracking, and automatic schematic regeneration.</p>
+      </div>
+      <div class="card">
+        <h4>Party Duels</h4>
+        <p>Party vs Party and Party Split (internal scrim) modes. Supports teams up to 5v5 with red/blue team colouring.</p>
+      </div>
+      <div class="card">
+        <h4>Queue System</h4>
+        <p>Skill-based matchmaking queue (optional ELO threshold). Players can toggle queue visibility per kit.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTALL -->
+  <section id="install">
+    <h2>Installation</h2>
+    <ol class="steps">
+      <li><div class="step-body"><p>Drop <code>UltimateDuels-5_9_0.jar</code> into your server's <code>plugins/</code> folder.</p></div></li>
+      <li><div class="step-body"><p>Install <strong>WorldEdit</strong> or <strong>FastAsyncWorldEdit (FAWE)</strong>. FAWE is recommended — it enables async schematic pasting so arena regeneration doesn't lag the server.</p></div></li>
+      <li><div class="step-body"><p>Optionally install <strong>PlaceholderAPI</strong> for scoreboard placeholders and stat displays.</p></div></li>
+      <li><div class="step-body"><p>Start the server. The plugin generates <code>config.yml</code>, <code>arenas.yml</code>, <code>kits.yml</code>, <code>ffa-arenas.yml</code>, and a <code>languages/</code> folder.</p></div></li>
+      <li><div class="step-body"><p>Configure your database in <code>config.yml</code> (MySQL or SQLite) and run <code>/dueladmin reload</code>.</p></div></li>
+      <li><div class="step-body"><p>Create your first kit with <code>/kit create &lt;name&gt;</code>, then create arenas with <code>/arena create &lt;name&gt;</code>.</p></div></li>
+    </ol>
+
+    <div class="callout info">
+      <strong>SQLite vs MySQL</strong>
+      SQLite works fine for small servers and requires zero setup. Use MySQL if you want stats to persist across multiple servers or need better query performance with large player counts.
+    </div>
+  </section>
+
+  <!-- DEPENDENCIES -->
+  <section id="dependencies">
+    <h2>Dependencies</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Plugin</th><th>Required?</th><th>Purpose</th></tr></thead>
+        <tbody>
+          <tr><td>FastAsyncWorldEdit</td><td>Soft (recommended)</td><td>Async arena schematic saving and restoration after matches. Without it the plugin falls back to synchronous WorldEdit, which can cause TPS drops.</td></tr>
+          <tr><td>WorldEdit</td><td>Soft (fallback)</td><td>Arena schematic support. Either WorldEdit or FAWE must be present for arena regeneration to work.</td></tr>
+          <tr><td>PlaceholderAPI</td><td>Soft (optional)</td><td>Enables <code>%ultimateduels_*%</code> placeholders in scoreboards and other plugins.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout warning">
+      <strong>No WorldEdit = No Arena Regeneration</strong>
+      If neither WorldEdit nor FAWE is installed, arenas will not be reset between matches. The plugin still works for duels but the arena state will degrade over time (broken blocks stay broken, placed blocks stay placed).
+    </div>
+  </section>
+
+  <!-- FILE STRUCTURE -->
+  <section id="file-structure">
+    <h2>File Structure</h2>
+    <pre><span class="comment"># All files are inside plugins/UltimateDuels/</span>
+
+<span class="key">config.yml</span>          <span class="desc"># Main plugin settings (database, lobby, duels, FFA, etc.)</span>
+<span class="key">arenas.yml</span>          <span class="desc"># All duel arena definitions and spawn points</span>
+<span class="key">kits.yml</span>            <span class="desc"># All admin-created kits (inventory, armor, offhand)</span>
+<span class="key">ffa-arenas.yml</span>      <span class="desc"># FFA arena definitions</span>
+<span class="key">schematics/</span>         <span class="desc"># WorldEdit .schem files for each arena</span>
+<span class="key">languages/</span>          <span class="desc"># Language files (messages_en.yml, etc.)</span>
+<span class="key">data/</span>
+  <span class="key">ultimateduels.db</span>  <span class="desc"># SQLite database (if using SQLite)</span></pre>
+  </section>
+
+  <hr>
+
+  <!-- CONFIG SECTIONS -->
+  <section id="config-general">
+    <h2>Config: General</h2>
+    <p>Top-level plugin behaviour.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Key</th><th>Default</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>general.prefix</td><td><code>"&8[&6UltimateDuels&8] "</code></td><td>Chat prefix on all plugin messages.</td></tr>
+          <tr><td>general.debug</td><td><code>false</code></td><td>Enables verbose console output. Only turn on when diagnosing issues.</td></tr>
+          <tr><td>general.welcome-message-enabled</td><td><code>true</code></td><td>Show a welcome message when a player joins.</td></tr>
+          <tr><td>general.quit-message-enabled</td><td><code>true</code></td><td>Show a quit message when a player leaves.</td></tr>
+          <tr><td>general.language</td><td><code>"messages"</code></td><td>Which language file to use (maps to <code>languages/messages_&lt;lang&gt;.yml</code>).</td></tr>
+          <tr><td>general.auto-save-interval</td><td><code>5</code></td><td>How often (in minutes) player data and stats are saved.</td></tr>
+          <tr><td>general.default-duel-requests-enabled</td><td><code>true</code></td><td>Whether players can receive duel requests by default. Players can toggle this in their settings.</td></tr>
+          <tr><td>general.max-ping-limit</td><td><code>0</code></td><td>Reject duel requests from players above this ping (ms). Set to <code>0</code> to disable.</td></tr>
+          <tr><td>general.website-url</td><td><code>"play.yourserver.com"</code></td><td>Displayed in scoreboards via the <code>{website}</code> placeholder.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="config-database">
+    <h2>Config: Database</h2>
+    <p>Player stats and match history storage. Arena and kit data are always stored in YAML files regardless of this setting.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Key</th><th>Default</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>database.type</td><td><code>"MYSQL"</code></td><td>Storage backend. Valid values: <code>MYSQL</code>, <code>SQLITE</code>.</td></tr>
+          <tr><td>database.mysql.host</td><td><code>"localhost"</code></td><td>MySQL host.</td></tr>
+          <tr><td>database.mysql.port</td><td><code>3306</code></td><td>MySQL port.</td></tr>
+          <tr><td>database.mysql.database</td><td><code>"ultimateduels"</code></td><td>Database name.</td></tr>
+          <tr><td>database.mysql.username</td><td><code>"root"</code></td><td>MySQL username.</td></tr>
+          <tr><td>database.mysql.password</td><td><code>"password"</code></td><td>MySQL password.</td></tr>
+          <tr><td>database.mysql.pool.maximum-pool-size</td><td><code>10</code></td><td>HikariCP connection pool size.</td></tr>
+          <tr><td>database.mysql.table-prefix</td><td><code>"ud_"</code></td><td>Prefix for all database tables.</td></tr>
+          <tr><td>database.mysql.use-ssl</td><td><code>false</code></td><td>Enable SSL for the MySQL connection.</td></tr>
+          <tr><td>database.sqlite.file</td><td><code>"data/ultimateduels.db"</code></td><td>Path to the SQLite file (relative to plugin folder).</td></tr>
+          <tr><td>database.purge-inactive-days</td><td><code>0</code></td><td>Delete stats for players inactive for this many days. <code>0</code> disables purging.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="config-lobby">
+    <h2>Config: Lobby</h2>
+    <p>Optional managed lobby world. Disable this section if you use another lobby plugin (e.g. DeluxeHub).</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Key</th><th>Default</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>lobby.enabled</td><td><code>false</code></td><td>Master toggle for the lobby system.</td></tr>
+          <tr><td>lobby.world</td><td><code>"duels_lobby"</code></td><td>World name. Created automatically if it doesn't exist.</td></tr>
+          <tr><td>lobby.teleport-on-join</td><td><code>false</code></td><td>Teleport players to the lobby when they connect.</td></tr>
+          <tr><td>lobby.give-items-on-join</td><td><code>false</code></td><td>Give hotbar items (queue menu, kit editor, etc.) on join.</td></tr>
+          <tr><td>lobby.world-restriction</td><td><code>true</code></td><td>Only apply lobby protections to players in the lobby world.</td></tr>
+          <tr><td>lobby.protection.prevent-building</td><td><code>true</code></td><td>Block breaking and placing in lobby.</td></tr>
+          <tr><td>lobby.protection.prevent-pvp</td><td><code>true</code></td><td>Disable PvP in lobby.</td></tr>
+          <tr><td>lobby.protection.prevent-hunger</td><td><code>true</code></td><td>Disable hunger drain in lobby.</td></tr>
+          <tr><td>lobby.protection.prevent-fall-damage</td><td><code>true</code></td><td>Disable fall damage in lobby.</td></tr>
+          <tr><td>lobby.protection.prevent-damage</td><td><code>true</code></td><td>Disable all damage in lobby.</td></tr>
+          <tr><td>lobby.protection.prevent-item-drop</td><td><code>true</code></td><td>Prevent dropping items in lobby.</td></tr>
+          <tr><td>lobby.protection.fixed-weather</td><td><code>true</code></td><td>Lock weather in lobby (see <code>weather</code>).</td></tr>
+          <tr><td>lobby.protection.weather</td><td><code>"CLEAR"</code></td><td>Forced weather. Options: <code>CLEAR</code>, <code>RAIN</code>, <code>THUNDER</code>.</td></tr>
+          <tr><td>lobby.protection.fixed-time</td><td><code>true</code></td><td>Lock time in lobby.</td></tr>
+          <tr><td>lobby.protection.time</td><td><code>6000</code></td><td>Locked time value (0–24000). 6000 = noon.</td></tr>
+          <tr><td>lobby.border.enabled</td><td><code>false</code></td><td>Enable a world border around the lobby.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="config-duels">
+    <h2>Config: Duels</h2>
+    <p>Controls how 1v1 and party duels behave.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Key</th><th>Default</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>duels.requests.expiry-time</td><td><code>60</code></td><td>Seconds before an unanswered duel request expires.</td></tr>
+          <tr><td>duels.requests.cooldown</td><td><code>5</code></td><td>Seconds between sending duel requests to the same player.</td></tr>
+          <tr><td>duels.requests.allow-self-duel</td><td><code>false</code></td><td>Let a player duel themselves (testing only).</td></tr>
+          <tr><td>duels.requests.cross-world-duels</td><td><code>true</code></td><td>Allow duels between players in different worlds.</td></tr>
+          <tr><td>duels.rounds.minimum</td><td><code>1</code></td><td>Minimum number of rounds allowed per match.</td></tr>
+          <tr><td>duels.rounds.maximum</td><td><code>20</code></td><td>Maximum number of rounds allowed per match.</td></tr>
+          <tr><td>duels.rounds.default</td><td><code>1</code></td><td>Default round count for quick duels.</td></tr>
+          <tr><td>duels.rounds.win-conditions.default</td><td><code>"BEST_OF"</code></td><td><code>BEST_OF</code> = first to win (rounds/2)+1. <code>PLAY_ALL</code> = play all rounds, count wins.</td></tr>
+          <tr><td>duels.rounds.win-conditions.allow-change</td><td><code>true</code></td><td>Let the challenger change the win condition in the GUI.</td></tr>
+          <tr><td>duels.countdown.duration</td><td><code>3</code></td><td>Seconds to count down before each round starts.</td></tr>
+          <tr><td>duels.post-round.delay</td><td><code>2</code></td><td>Seconds between rounds.</td></tr>
+          <tr><td>duels.post-round.heal-players</td><td><code>true</code></td><td>Restore health between rounds.</td></tr>
+          <tr><td>duels.post-round.clear-effects</td><td><code>true</code></td><td>Remove potion effects between rounds.</td></tr>
+          <tr><td>duels.post-round.reset-hunger</td><td><code>true</code></td><td>Reset food level between rounds.</td></tr>
+          <tr><td>duels.post-round.reapply-kit</td><td><code>true</code></td><td>Re-give kit items (including offhand) between rounds.</td></tr>
+          <tr><td>duels.post-round.drop-items</td><td><code>false</code></td><td>Drop kit items on death instead of restoring them.</td></tr>
+          <tr><td>duels.post-match.celebration-time</td><td><code>3</code></td><td>Seconds the winner celebrates before being teleported out.</td></tr>
+          <tr><td>duels.post-match.teleport-to-lobby</td><td><code>true</code></td><td>Teleport players to lobby after a match ends.</td></tr>
+          <tr><td>duels.combat.keep-inventory</td><td><code>false</code></td><td>If true, kit items are dropped in the arena on death rather than vanishing.</td></tr>
+          <tr><td>duels.combat.natural-regeneration</td><td><code>true</code></td><td>Allow natural health regen during duels.</td></tr>
+          <tr><td>duels.combat.legacy-pvp</td><td><code>false</code></td><td>Simulate 1.8 combat (no attack cooldown, higher base damage).</td></tr>
+          <tr><td>duels.combat.no-attack-cooldown</td><td><code>false</code></td><td>Disable the 1.9+ attack cooldown without full legacy PvP mode.</td></tr>
+          <tr><td>duels.combat.allow-totems</td><td><code>true</code></td><td>Allow Totems of Undying to trigger during duels.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="config-queue">
+    <h2>Config: Queue</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Key</th><th>Default</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>queue.update-interval</td><td><code>20</code></td><td>Ticks between queue matchmaking checks (20 = 1 second).</td></tr>
+          <tr><td>queue.max-queue-time</td><td><code>0</code></td><td>Auto-remove players from queue after this many seconds. <code>0</code> = never.</td></tr>
+          <tr><td>queue.skill-based-matching.enabled</td><td><code>false</code></td><td>Match players by ELO rating.</td></tr>
+          <tr><td>queue.skill-based-matching.elo-threshold</td><td><code>200</code></td><td>Maximum ELO difference for a valid match.</td></tr>
+          <tr><td>queue.skill-based-matching.expand-threshold</td><td><code>50</code></td><td>Expand the ELO window by this amount every 30 seconds to prevent long waits.</td></tr>
+          <tr><td>queue.notifications.join-broadcast</td><td><code>false</code></td><td>Announce to everyone when a player joins the queue.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="config-ffa">
+    <h2>Config: FFA</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Key</th><th>Default</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>ffa.enabled</td><td><code>true</code></td><td>Master toggle for the FFA system.</td></tr>
+          <tr><td>ffa.allow-block-break</td><td><code>false</code></td><td>Global override — set to false to block ALL breaking even if a kit allows it.</td></tr>
+          <tr><td>ffa.allow-block-place</td><td><code>false</code></td><td>Global override — set to false to block ALL placing even if a kit allows it.</td></tr>
+          <tr><td>ffa.combat-tag-seconds</td><td><code>10</code></td><td>If an attacker disconnects, the victim still grants a kill for this many seconds.</td></tr>
+          <tr><td>ffa.min-players-for-stats</td><td><code>2</code></td><td>Kills only count toward stats when at least this many players are in the arena.</td></tr>
+          <tr><td>ffa.announce-kills</td><td><code>true</code></td><td>Broadcast kill messages in the FFA arena.</td></tr>
+          <tr><td>ffa.spawn-protection.enabled</td><td><code>true</code></td><td>Newly-joined players are invulnerable for a short period.</td></tr>
+          <tr><td>ffa.spawn-protection.ticks</td><td><code>60</code></td><td>Duration of spawn protection in ticks (60 = 3 seconds).</td></tr>
+          <tr><td>ffa.respawn.teleport-to-lobby</td><td><code>true</code></td><td>Send players to lobby on death instead of instant respawn.</td></tr>
+          <tr><td>ffa.respawn.delay</td><td><code>0</code></td><td>Seconds before teleport/respawn.</td></tr>
+          <tr><td>ffa.kill-rewards.enabled</td><td><code>true</code></td><td>Enable the kill rewards system.</td></tr>
+          <tr><td>ffa.kill-rewards.heal-on-kill</td><td><code>true</code></td><td>Heal the killer on each kill.</td></tr>
+          <tr><td>ffa.kill-rewards.heal-amount</td><td><code>-1</code></td><td>Half-hearts to restore. <code>-1</code> = full heal.</td></tr>
+          <tr><td>ffa.kill-rewards.rekit-on-kill</td><td><code>true</code></td><td>Give the killer a fresh kit after each kill.</td></tr>
+          <tr><td>ffa.kill-rewards.clear-effects-on-kill</td><td><code>true</code></td><td>Remove all potion effects on kill.</td></tr>
+          <tr><td>ffa.kill-rewards.give-golden-apple</td><td><code>false</code></td><td>Give a golden apple on each kill.</td></tr>
+          <tr><td>ffa.kill-rewards.golden-apples-amount</td><td><code>1</code></td><td>How many golden apples to give per kill.</td></tr>
+          <tr><td>ffa.regeneration.enabled</td><td><code>true</code></td><td>Regenerate FFA arena schematic when the arena becomes empty.</td></tr>
+          <tr><td>ffa.regeneration.delay-seconds</td><td><code>5</code></td><td>Wait this many seconds before regenerating (gives new players time to join).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="config-arenas-cfg">
+    <h2>Config: Arenas (config.yml)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Key</th><th>Default</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>arenas.schematic-folder</td><td><code>"schematics"</code></td><td>Folder (relative to plugin dir) where arena <code>.schem</code> files are stored.</td></tr>
+          <tr><td>arenas.regeneration.enabled</td><td><code>true</code></td><td>Automatically restore arenas after each match.</td></tr>
+          <tr><td>arenas.regeneration.async</td><td><code>true</code></td><td>Paste schematics asynchronously (requires FAWE).</td></tr>
+          <tr><td>arenas.regeneration.delay</td><td><code>20</code></td><td>Ticks to wait before starting regeneration after match ends.</td></tr>
+          <tr><td>arenas.selection.random</td><td><code>true</code></td><td>Randomly pick an eligible arena for each match.</td></tr>
+          <tr><td>arenas.selection.allow-choice</td><td><code>true</code></td><td>Let players request a specific arena.</td></tr>
+          <tr><td>arenas.selection.use-weights</td><td><code>false</code></td><td>Use arena weight values when selecting randomly.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="config-scoreboard">
+    <h2>Config: Scoreboard</h2>
+    <p>Scoreboards use MiniMessage format for colours (e.g. <code>&lt;gold&gt;</code>, <code>&lt;red&gt;</code>). The placeholders in curly braces (<code>{player}</code>, etc.) are replaced at runtime.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Placeholder</th><th>Available in</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>{player}</td><td>Lobby</td><td>Player's name.</td></tr>
+          <tr><td>{kills} {deaths} {kd} {streak}</td><td>Lobby</td><td>Player stats.</td></tr>
+          <tr><td>{queue_count} {fighting_count}</td><td>Lobby, Duel-lobby</td><td>Live queue and active match counts.</td></tr>
+          <tr><td>{wins} {losses} {elo}</td><td>Duel-lobby</td><td>Personal duel stats.</td></tr>
+          <tr><td>{top1_name} {top1_wins}</td><td>Duel-lobby</td><td>Leaderboard top 3 (1, 2, 3).</td></tr>
+          <tr><td>{player_name} {opponent_name}</td><td>In-game</td><td>Names of both fighters.</td></tr>
+          <tr><td>{player_score} {opponent_score}</td><td>In-game</td><td>Current round win counts.</td></tr>
+          <tr><td>{current_round} {max_rounds}</td><td>In-game</td><td>Round progress.</td></tr>
+          <tr><td>{kit_name} {arena_name}</td><td>In-game, FFA, Spectator</td><td>Active kit and arena name.</td></tr>
+          <tr><td>{ffa_kills} {ffa_deaths} {player_count}</td><td>FFA</td><td>FFA session stats.</td></tr>
+          <tr><td>{player1_name} {player2_name}</td><td>Spectator</td><td>Names of players being watched.</td></tr>
+          <tr><td>{score1} {score2}</td><td>Spectator</td><td>Round scores.</td></tr>
+          <tr><td>{website}</td><td>All</td><td>Value from <code>general.website-url</code>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="config-health">
+    <h2>Config: Health Display</h2>
+    <p>Floating health text above players during duels and FFA. Uses <code>TextDisplay</code> entities (Paper 1.19.4+).</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Key</th><th>Default</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>health-display.enabled</td><td><code>true</code></td><td>Enable or disable the entire system.</td></tr>
+          <tr><td>health-display.type</td><td><code>TEXT_DISPLAY</code></td><td><code>TEXT_DISPLAY</code> (modern) or <code>SCOREBOARD_TEAM</code> (fallback for older clients).</td></tr>
+          <tr><td>health-display.show-in-duels</td><td><code>true</code></td><td>Show during 1v1 matches.</td></tr>
+          <tr><td>health-display.show-in-ffa</td><td><code>true</code></td><td>Show in FFA arenas.</td></tr>
+          <tr><td>health-display.show-to-spectators</td><td><code>true</code></td><td>Spectators can see health tags.</td></tr>
+          <tr><td>health-display.format</td><td><code>"❤ {current}/{max}"</code></td><td>Display format. Variables: <code>{current}</code>, <code>{max}</code>, <code>{percent}</code>.</td></tr>
+          <tr><td>health-display.show-decimal</td><td><code>false</code></td><td>Show decimal health values.</td></tr>
+          <tr><td>health-display.height-offset</td><td><code>2.3</code></td><td>Blocks above the player's head the text appears.</td></tr>
+          <tr><td>health-display.view-range</td><td><code>32.0</code></td><td>Max distance (blocks) at which the tag is visible.</td></tr>
+          <tr><td>health-display.scale</td><td><code>1.0</code></td><td>Text size multiplier.</td></tr>
+          <tr><td>health-display.colors.high</td><td><code>"#55FF55"</code></td><td>Color at 67–100% health.</td></tr>
+          <tr><td>health-display.colors.medium</td><td><code>"#FFFF55"</code></td><td>Color at 34–66% health.</td></tr>
+          <tr><td>health-display.colors.low</td><td><code>"#FF5555"</code></td><td>Color at 11–33% health.</td></tr>
+          <tr><td>health-display.colors.critical</td><td><code>"#8B0000"</code></td><td>Color at 0–10% health.</td></tr>
+          <tr><td>health-display.pulse-on-low-health</td><td><code>true</code></td><td>Pulse effect when health is critical.</td></tr>
+          <tr><td>health-display.update-interval-ticks</td><td><code>1</code></td><td>How often health positions are refreshed. Lower = smoother but heavier.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="config-sounds">
+    <h2>Config: Sounds</h2>
+    <p>All plugin sounds use Bukkit sound enum names. Set any value to <code>"NONE"</code> to silence it.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Key</th><th>Default Sound</th></tr></thead>
+        <tbody>
+          <tr><td>sounds.menu-open</td><td>BLOCK_CHEST_OPEN</td></tr>
+          <tr><td>sounds.menu-click</td><td>UI_BUTTON_CLICK</td></tr>
+          <tr><td>sounds.queue-join</td><td>ENTITY_EXPERIENCE_ORB_PICKUP</td></tr>
+          <tr><td>sounds.queue-leave</td><td>ENTITY_VILLAGER_NO</td></tr>
+          <tr><td>sounds.match-found</td><td>ENTITY_PLAYER_LEVELUP</td></tr>
+          <tr><td>sounds.duel-request</td><td>ENTITY_ARROW_HIT_PLAYER</td></tr>
+          <tr><td>sounds.round-start</td><td>ENTITY_ENDER_DRAGON_GROWL</td></tr>
+          <tr><td>sounds.round-win</td><td>ENTITY_PLAYER_LEVELUP</td></tr>
+          <tr><td>sounds.round-lose</td><td>ENTITY_BLAZE_DEATH</td></tr>
+          <tr><td>sounds.match-win</td><td>UI_TOAST_CHALLENGE_COMPLETE</td></tr>
+          <tr><td>sounds.match-lose</td><td>ENTITY_WITHER_DEATH</td></tr>
+          <tr><td>sounds.countdown-tick</td><td>BLOCK_NOTE_BLOCK_HAT</td></tr>
+          <tr><td>sounds.player-kill</td><td>ENTITY_EXPERIENCE_ORB_PICKUP</td></tr>
+          <tr><td>sounds.error</td><td>ENTITY_VILLAGER_NO</td></tr>
+          <tr><td>sounds.success</td><td>ENTITY_VILLAGER_YES</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- SETUP GUIDES -->
+  <section id="guide-kits">
+    <h2>Guide: Creating Kits</h2>
+    <p>Admin kits define what gear players receive when a duel or FFA match starts. These are server-wide and cannot be edited by players.</p>
+    <ol class="steps">
+      <li><div class="step-body"><p>Fill your inventory with the items you want in the kit (armour slots, hotbar, and offhand included).</p></div></li>
+      <li><div class="step-body"><p>Run <code>/kit create &lt;name&gt;</code>. The kit is created from your current inventory.</p></div></li>
+      <li><div class="step-body"><p>Optionally set a display name: <code>/kit rename &lt;name&gt; &lt;display-name&gt;</code></p></div></li>
+      <li><div class="step-body"><p>Set an icon (item shown in GUIs): <code>/kit seticon &lt;name&gt;</code> while holding the item.</p></div></li>
+      <li><div class="step-body"><p>Open the GUI editor: <code>/kit edit &lt;name&gt;</code> to adjust items visually.</p></div></li>
+    </ol>
+
+    <h3>Kit Flags</h3>
+    <p>Kit flags are set per-kit via the GUI editor (<code>/kit edit</code>). They control what players are allowed to do while using that kit in a match.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Flag</th><th>Default</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>allow-building</td><td><code>false</code></td><td>Allow placing blocks in the arena. Both this flag AND the arena's <code>setblockplace</code> setting must be true.</td></tr>
+          <tr><td>allow-breaking</td><td><code>false</code></td><td>Allow breaking blocks in the arena. Same dual-requirement as above.</td></tr>
+          <tr><td>allow-dropping</td><td><code>true</code></td><td>Allow dropping items during a match.</td></tr>
+          <tr><td>allow-pickup</td><td><code>true</code></td><td>Allow picking up items during a match.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout warning">
+      <strong>Crystal Kits — Known Limitation</strong>
+      If you create a crystal PvP kit, players will not be able to place End Crystals even with <code>allow-building</code> enabled. End Crystals spawn as entities, not blocks, and the plugin does not handle the <code>EntityPlaceEvent</code>. See the Known Bugs section for details.
+    </div>
+  </section>
+
+  <section id="guide-arenas">
+    <h2>Guide: Creating Arenas</h2>
+    <p>Arenas require WorldEdit or FAWE to save and restore schematics.</p>
+    <ol class="steps">
+      <li><div class="step-body"><p>Stand at the first spawn point and run: <code>/arena create &lt;name&gt; [type]</code>. Your current location becomes spawn 1. See the Arena Types section for valid types.</p></div></li>
+      <li><div class="step-body"><p>Stand at the second spawn point: <code>/arena setspawn &lt;name&gt; 2</code></p></div></li>
+      <li><div class="step-body"><p>(Optional) Set a spectator spawn: <code>/arena setspectator &lt;name&gt;</code></p></div></li>
+      <li><div class="step-body"><p>Define the schematic region. Stand at one corner and run <code>/arena setcorner1 &lt;name&gt;</code>, then go to the opposite corner and run <code>/arena setcorner2 &lt;name&gt;</code>.</p></div></li>
+      <li><div class="step-body"><p>Save the schematic: <code>/arena save &lt;name&gt;</code>. This captures the current state of the region as the template that gets restored after every match.</p></div></li>
+      <li><div class="step-body"><p>Enable the arena: <code>/arena enable &lt;name&gt;</code></p></div></li>
+    </ol>
+
+    <h3>Optional Arena Settings</h3>
+    <pre><span class="cmd">/arena setblockplace</span> <span class="arg">&lt;arena&gt; &lt;true|false&gt;</span>   <span class="desc"># Allow/deny block placing in this arena</span>
+<span class="cmd">/arena setblockbreak</span> <span class="arg">&lt;arena&gt; &lt;true|false&gt;</span>   <span class="desc"># Allow/deny block breaking in this arena</span>
+<span class="cmd">/arena assignkit</span>    <span class="arg">&lt;arena&gt; &lt;kit&gt;</span>          <span class="desc"># Restrict arena to only one kit</span>
+<span class="cmd">/arena enableassignment</span> <span class="arg">&lt;arena&gt;</span>              <span class="desc"># Activate kit restriction</span>
+<span class="cmd">/arena disableassignment</span> <span class="arg">&lt;arena&gt;</span>             <span class="desc"># Remove kit restriction</span></pre>
+
+    <div class="callout info">
+      <strong>Block placing in arenas needs two flags set</strong>
+      Both <code>/arena setblockplace &lt;arena&gt; true</code> AND the kit's <code>allow-building</code> flag must be enabled. Both must be true or blocks cannot be placed.
+    </div>
+  </section>
+
+  <section id="guide-ffa">
+    <h2>Guide: Setting Up FFA</h2>
+    <p>FFA arenas are created separately from duel arenas using <code>/ffaadmin</code>. Each FFA arena is linked to exactly one kit.</p>
+    <ol class="steps">
+      <li><div class="step-body"><p>Create a kit for this FFA arena (if you haven't): <code>/kit create &lt;kit-name&gt;</code></p></div></li>
+      <li><div class="step-body"><p>Create the FFA arena: <code>/ffaadmin create &lt;arena-name&gt; &lt;kit-name&gt;</code></p></div></li>
+      <li><div class="step-body"><p>Set the arena boundary corners: <code>/ffaadmin setcorner1 &lt;arena&gt;</code> and <code>/ffaadmin setcorner2 &lt;arena&gt;</code></p></div></li>
+      <li><div class="step-body"><p>Save the schematic: <code>/ffaadmin save &lt;arena&gt;</code></p></div></li>
+      <li><div class="step-body"><p>Add spawn points (add multiple for spread): <code>/ffaadmin setspawn &lt;arena&gt;</code> (run this command from each spawn location)</p></div></li>
+      <li><div class="step-body"><p>Enable the arena: <code>/ffaadmin enable &lt;arena&gt;</code></p></div></li>
+    </ol>
+  </section>
+
+  <section id="guide-lobby">
+    <h2>Guide: Lobby Setup</h2>
+    <p>UltimateDuels includes a lightweight lobby system. If you already use a dedicated hub plugin, leave <code>lobby.enabled</code> as <code>false</code> and ignore this section.</p>
+    <ol class="steps">
+      <li><div class="step-body"><p>Set <code>lobby.enabled: true</code> and <code>lobby.world</code> to your lobby world name in <code>config.yml</code>.</p></div></li>
+      <li><div class="step-body"><p>Stand at your lobby spawn and run <code>/setlobby</code>.</p></div></li>
+      <li><div class="step-body"><p>Set <code>lobby.teleport-on-join: true</code> and <code>lobby.give-items-on-join: true</code> if you want players to get lobby items on login.</p></div></li>
+      <li><div class="step-body"><p>Reload: <code>/dueladmin reload</code></p></div></li>
+    </ol>
+    <p>The default hotbar includes: Queue Menu (slot 0), Party Menu (slot 1), Kit Editor (slot 2), FFA Arenas (slot 4), Statistics (slot 6), Spectate (slot 7), Settings (slot 8).</p>
+  </section>
+
+  <hr>
+
+  <!-- COMMANDS -->
+  <section id="cmd-duel">
+    <h2>Duel Commands</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Command</th><th>Permission</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>/duel &lt;player&gt;</td><td>ultimateduels.duel</td><td>Open the duel configuration GUI to challenge a player.</td></tr>
+          <tr><td>/duel &lt;player&gt; &lt;kit&gt;</td><td>ultimateduels.duel</td><td>Open round settings GUI with a kit pre-selected.</td></tr>
+          <tr><td>/duel &lt;player&gt; &lt;kit&gt; &lt;rounds&gt; [bestof|playall]</td><td>ultimateduels.duel</td><td>Send a duel request immediately with all parameters. Rounds must be 1–20.</td></tr>
+          <tr><td>/duel gui</td><td>ultimateduels.duel</td><td>Open the player browser GUI to find someone to duel.</td></tr>
+          <tr><td>/accept [player]</td><td>ultimateduels.duel</td><td>Accept a pending duel request. Specify a player name if you have multiple requests.</td></tr>
+          <tr><td>/deny [player]</td><td>ultimateduels.duel</td><td>Deny a pending duel request.</td></tr>
+          <tr><td>/forfeit</td><td>ultimateduels.forfeit</td><td>Concede the current duel or FFA match.</td></tr>
+          <tr><td>/spectate &lt;player&gt;</td><td>ultimateduels.spectate</td><td>Spectate an active duel. Aliases: /spec, /watch</td></tr>
+          <tr><td>/unspectate</td><td>ultimateduels.spectate</td><td>Stop spectating. Aliases: /unspec</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="cmd-party">
+    <h2>Party Commands</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Command</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>/party create</td><td>Create a new party (you become leader).</td></tr>
+          <tr><td>/party disband</td><td>Disband your party (leader only).</td></tr>
+          <tr><td>/party invite &lt;player&gt;</td><td>Invite a player to your party.</td></tr>
+          <tr><td>/party accept</td><td>Accept a party invitation.</td></tr>
+          <tr><td>/party deny</td><td>Decline a party invitation.</td></tr>
+          <tr><td>/party kick &lt;player&gt;</td><td>Remove a player from your party (leader only).</td></tr>
+          <tr><td>/party leave</td><td>Leave your current party.</td></tr>
+          <tr><td>/party promote &lt;player&gt;</td><td>Transfer party leadership (leader only).</td></tr>
+          <tr><td>/party info</td><td>Show current party members and status.</td></tr>
+          <tr><td>/party list</td><td>List all active parties.</td></tr>
+          <tr><td>/party chat &lt;message&gt;</td><td>Send a message to party chat. Prefix shortcut: <code>@</code></td></tr>
+          <tr><td>/party open / close</td><td>Allow/block anyone joining the party without an invite.</td></tr>
+          <tr><td>/party warp</td><td>Teleport all party members to the leader.</td></tr>
+          <tr><td>/party pvp</td><td>Toggle friendly fire within the party.</td></tr>
+          <tr><td>/party split &lt;size&gt;</td><td>Split the party into two teams for an internal scrim (e.g. <code>/party split 2</code> for 2v2).</td></tr>
+          <tr><td>/party ffa</td><td>Take the whole party into an FFA arena together.</td></tr>
+          <tr><td>/pchat &lt;message&gt;</td><td>Party chat shortcut. Aliases: /pc</td></tr>
+          <tr><td>/partyaccept</td><td>Accept invite shortcut. Aliases: /paccept</td></tr>
+          <tr><td>/partyleave</td><td>Leave party shortcut. Aliases: /pleave</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="cmd-ffa">
+    <h2>FFA Commands</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Command</th><th>Permission</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>/ffa</td><td>ultimateduels.ffa</td><td>Open the FFA arena selection GUI.</td></tr>
+          <tr><td>/ffa &lt;kit&gt;</td><td>ultimateduels.ffa</td><td>Join the FFA arena for the specified kit directly.</td></tr>
+          <tr><td>/ffa leave</td><td>ultimateduels.ffa</td><td>Leave the current FFA arena.</td></tr>
+          <tr><td>/leaveffa</td><td>ultimateduels.ffa</td><td>Shortcut for /ffa leave.</td></tr>
+          <tr><td>/ffaadmin create &lt;name&gt; &lt;kit&gt;</td><td>ultimateduels.admin.ffa</td><td>Create a new FFA arena linked to a kit.</td></tr>
+          <tr><td>/ffaadmin delete &lt;name&gt;</td><td>ultimateduels.admin.ffa</td><td>Delete an FFA arena.</td></tr>
+          <tr><td>/ffaadmin setspawn &lt;name&gt;</td><td>ultimateduels.admin.ffa</td><td>Add a spawn point at your current location.</td></tr>
+          <tr><td>/ffaadmin clearspawns &lt;name&gt;</td><td>ultimateduels.admin.ffa</td><td>Remove all spawn points from an arena.</td></tr>
+          <tr><td>/ffaadmin enable &lt;name&gt;</td><td>ultimateduels.admin.ffa</td><td>Enable an FFA arena for players to join.</td></tr>
+          <tr><td>/ffaadmin disable &lt;name&gt;</td><td>ultimateduels.admin.ffa</td><td>Disable an FFA arena.</td></tr>
+          <tr><td>/ffaadmin setkit &lt;name&gt; &lt;kit&gt;</td><td>ultimateduels.admin.ffa</td><td>Change the kit linked to an FFA arena.</td></tr>
+          <tr><td>/ffaadmin setcorner1 &lt;name&gt;</td><td>ultimateduels.admin.ffa</td><td>Set schematic corner 1 at current location.</td></tr>
+          <tr><td>/ffaadmin setcorner2 &lt;name&gt;</td><td>ultimateduels.admin.ffa</td><td>Set schematic corner 2 at current location.</td></tr>
+          <tr><td>/ffaadmin save &lt;name&gt;</td><td>ultimateduels.admin.ffa</td><td>Save the arena schematic between the two corners.</td></tr>
+          <tr><td>/ffaadmin regenerate &lt;name&gt;</td><td>ultimateduels.admin.ffa</td><td>Force a manual arena regeneration.</td></tr>
+          <tr><td>/ffaadmin list</td><td>ultimateduels.admin.ffa</td><td>List all FFA arenas and their status.</td></tr>
+          <tr><td>/ffaadmin info &lt;name&gt;</td><td>ultimateduels.admin.ffa</td><td>Show detailed information about an FFA arena.</td></tr>
+          <tr><td>/ffaadmin reload</td><td>ultimateduels.admin.ffa</td><td>Reload FFA arena config from file.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="cmd-queue">
+    <h2>Queue Commands</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Command</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>/queue [kit]</td><td>Join the queue. If a kit is specified, join that kit's queue directly. Alias: /q</td></tr>
+          <tr><td>/leavequeue</td><td>Leave the current queue. Aliases: /lq, /unqueue</td></tr>
+          <tr><td>/togglequeue [kit]</td><td>Toggle whether you appear in the queue listing for a kit. Aliases: /tq</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="cmd-kit">
+    <h2>Kit Commands</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Command</th><th>Permission</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>/kit create &lt;name&gt;</td><td>ultimateduels.admin.kit</td><td>Create a new kit from your current inventory.</td></tr>
+          <tr><td>/kit delete &lt;name&gt;</td><td>ultimateduels.admin.kit</td><td>Delete a kit. Blocked if the kit is currently in use by queued players.</td></tr>
+          <tr><td>/kit edit &lt;name&gt;</td><td>ultimateduels.admin.kit</td><td>Open the GUI editor for a kit.</td></tr>
+          <tr><td>/kit save &lt;name&gt;</td><td>ultimateduels.admin.kit</td><td>Overwrite an existing kit with your current inventory.</td></tr>
+          <tr><td>/kit list</td><td>ultimateduels.admin.kit</td><td>List all admin kits.</td></tr>
+          <tr><td>/kit info &lt;name&gt;</td><td>ultimateduels.admin.kit</td><td>Show kit details (item count, armor, offhand, icon).</td></tr>
+          <tr><td>/kit give &lt;player&gt; &lt;kit&gt;</td><td>ultimateduels.admin.kit.give</td><td>Give a kit's items to a player.</td></tr>
+          <tr><td>/kit seticon &lt;name&gt; [material]</td><td>ultimateduels.admin.kit</td><td>Set the kit's GUI icon. Uses held item if no material is specified.</td></tr>
+          <tr><td>/kit rename &lt;name&gt; &lt;display-name&gt;</td><td>ultimateduels.admin.kit</td><td>Set a coloured display name.</td></tr>
+          <tr><td>/kit copy &lt;source&gt; &lt;new-name&gt;</td><td>ultimateduels.admin.kit</td><td>Duplicate a kit. Aliases: /kit clone</td></tr>
+          <tr><td>/kit load &lt;name&gt;</td><td>ultimateduels.admin.kit</td><td>Load a kit into your own inventory.</td></tr>
+          <tr><td>/kiteditor [kit]</td><td>ultimateduels.kiteditor</td><td>Open the player kit layout customization GUI. Aliases: /editkit, /kitedit</td></tr>
+          <tr><td>/kitgive &lt;player&gt; &lt;kit&gt;</td><td>ultimateduels.admin.kit.give</td><td>Give kit items to a player from console or admin.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="cmd-arena">
+    <h2>Arena Commands</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Command</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>/arena create &lt;name&gt; [type]</td><td>Create an arena. Your position becomes spawn 1. See Arena Types for valid type values.</td></tr>
+          <tr><td>/arena delete &lt;name&gt;</td><td>Delete an arena. Blocked if a match is in progress.</td></tr>
+          <tr><td>/arena list</td><td>List all arenas with their status and type.</td></tr>
+          <tr><td>/arena info &lt;name&gt;</td><td>Show detailed arena info.</td></tr>
+          <tr><td>/arena enable &lt;name&gt;</td><td>Enable an arena for use.</td></tr>
+          <tr><td>/arena disable &lt;name&gt;</td><td>Disable an arena.</td></tr>
+          <tr><td>/arena setspawn &lt;name&gt; &lt;1|2&gt;</td><td>Set spawn point 1 or 2 at your current location.</td></tr>
+          <tr><td>/arena setspectator &lt;name&gt;</td><td>Set the spectator spawn at your current location.</td></tr>
+          <tr><td>/arena setcorner1 &lt;name&gt;</td><td>Set schematic corner 1 at your location.</td></tr>
+          <tr><td>/arena setcorner2 &lt;name&gt;</td><td>Set schematic corner 2 at your location.</td></tr>
+          <tr><td>/arena corners &lt;name&gt;</td><td>Show the current corner positions.</td></tr>
+          <tr><td>/arena save &lt;name&gt;</td><td>Save the arena schematic from the defined corners.</td></tr>
+          <tr><td>/arena regenerate &lt;name&gt;</td><td>Manually trigger arena regeneration.</td></tr>
+          <tr><td>/arena tp &lt;name&gt;</td><td>Teleport to an arena.</td></tr>
+          <tr><td>/arena wand</td><td>Give yourself the arena selection wand.</td></tr>
+          <tr><td>/arena setblockplace &lt;name&gt; &lt;true|false&gt;</td><td>Allow or deny block placing in this arena.</td></tr>
+          <tr><td>/arena setblockbreak &lt;name&gt; &lt;true|false&gt;</td><td>Allow or deny block breaking in this arena.</td></tr>
+          <tr><td>/arena assignkit &lt;name&gt; &lt;kit&gt;</td><td>Assign a kit to this arena exclusively.</td></tr>
+          <tr><td>/arena unassignkit &lt;name&gt; &lt;kit&gt;</td><td>Remove a kit assignment.</td></tr>
+          <tr><td>/arena listassignedkits &lt;name&gt;</td><td>Show assigned kits for an arena.</td></tr>
+          <tr><td>/arena clearassignedkits &lt;name&gt;</td><td>Remove all kit assignments.</td></tr>
+          <tr><td>/arena enableassignment &lt;name&gt;</td><td>Activate the kit restriction on an arena.</td></tr>
+          <tr><td>/arena disableassignment &lt;name&gt;</td><td>Deactivate the kit restriction.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="cmd-admin">
+    <h2>Admin Commands</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Command</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>/dueladmin help</td><td>Show admin command list. Aliases: /da, /duelsadmin</td></tr>
+          <tr><td>/dueladmin reload</td><td>Reload plugin config, kits, arenas, and languages.</td></tr>
+          <tr><td>/dueladmin info</td><td>Show plugin version, active matches, queue size, etc.</td></tr>
+          <tr><td>/dueladmin version</td><td>Show version string.</td></tr>
+          <tr><td>/dueladmin debug &lt;true|false&gt;</td><td>Toggle debug logging at runtime.</td></tr>
+          <tr><td>/dueladmin stats &lt;player&gt;</td><td>View a player's stats.</td></tr>
+          <tr><td>/dueladmin forceend &lt;player|all&gt;</td><td>Force-end a player's active match, or all matches.</td></tr>
+          <tr><td>/dueladmin reset &lt;stats|kits|all&gt;</td><td>Reset player or global data.</td></tr>
+          <tr><td>/dueladmin save</td><td>Force an immediate data save.</td></tr>
+          <tr><td>/dueladmin setlobby</td><td>Set the lobby spawn at your current location.</td></tr>
+          <tr><td>/dueladmin play / join / lobby</td><td>Teleport yourself to the lobby.</td></tr>
+          <tr><td>/forceduel &lt;p1&gt; &lt;p2&gt; [kit]</td><td>Force two players into a duel. Permission: ultimateduels.admin.forceduel</td></tr>
+          <tr><td>/forceend &lt;player|all&gt;</td><td>Force end matches. Permission: ultimateduels.admin.forceend</td></tr>
+          <tr><td>/duelsreload [type]</td><td>Granular reload. Types: all, config, kits, arenas, languages, scoreboards, test. Aliases: /udreload</td></tr>
+          <tr><td>/setlobby</td><td>Set lobby spawn. Aliases: /setduellobby, /setduelspawn</td></tr>
+          <tr><td>/stats [player] [kit]</td><td>View stats. Aliases: /stat, /mystats</td></tr>
+          <tr><td>/leaderboard [type] [limit]</td><td>Show leaderboards. Aliases: /lb, /top, /rankings</td></tr>
+          <tr><td>/lobby [section]</td><td>Return to lobby or open a lobby sub-menu. Aliases: /spawn, /hub, /leave, /l</td></tr>
+          <tr><td>/language [code]</td><td>Change language preference. Aliases: /lang</td></tr>
+          <tr><td>/ping [player]</td><td>Check your or another player's ping. Aliases: /latency, /ms</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <hr>
+
+  <!-- PERMISSIONS -->
+  <section id="permissions">
+    <h2>Permissions</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Node</th><th>Default</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>ultimateduels.admin</td><td><span class="badge op">OP</span></td><td>Full admin access. Includes all admin.* children.</td></tr>
+          <tr><td>ultimateduels.admin.reload</td><td><span class="badge op">OP</span></td><td>Reload plugin config.</td></tr>
+          <tr><td>ultimateduels.admin.arena</td><td><span class="badge op">OP</span></td><td>Create, edit, and delete arenas.</td></tr>
+          <tr><td>ultimateduels.admin.kit</td><td><span class="badge op">OP</span></td><td>Create, edit, and delete kits.</td></tr>
+          <tr><td>ultimateduels.admin.kit.give</td><td><span class="badge op">OP</span></td><td>Give kits to players.</td></tr>
+          <tr><td>ultimateduels.admin.bypass</td><td><span class="badge op">OP</span></td><td>Bypass cooldowns and restrictions.</td></tr>
+          <tr><td>ultimateduels.admin.bypass.cooldown</td><td><span class="badge op">OP</span></td><td>Bypass request cooldowns.</td></tr>
+          <tr><td>ultimateduels.admin.bypass.queue</td><td><span class="badge op">OP</span></td><td>Bypass queue restrictions.</td></tr>
+          <tr><td>ultimateduels.admin.stats</td><td><span class="badge op">OP</span></td><td>View and modify player stats.</td></tr>
+          <tr><td>ultimateduels.admin.stats.reset</td><td><span class="badge op">OP</span></td><td>Reset player stats.</td></tr>
+          <tr><td>ultimateduels.admin.forceduel</td><td><span class="badge op">OP</span></td><td>Force players into duels.</td></tr>
+          <tr><td>ultimateduels.admin.forceend</td><td><span class="badge op">OP</span></td><td>Force-end active matches.</td></tr>
+          <tr><td>ultimateduels.admin.debug</td><td><span class="badge op">OP</span></td><td>Toggle debug mode.</td></tr>
+          <tr><td>ultimateduels.admin.ffa</td><td><span class="badge op">OP</span></td><td>Access FFA admin commands.</td></tr>
+          <tr><td>ultimateduels.admin.setlobby</td><td><span class="badge op">OP</span></td><td>Set lobby spawn.</td></tr>
+          <tr><td>ultimateduels.admin.build</td><td><span class="badge op">OP</span></td><td>Build in the lobby/arenas without restriction.</td></tr>
+          <tr><td>ultimateduels.admin.language</td><td><span class="badge op">OP</span></td><td>Change the server default language.</td></tr>
+          <tr><td>ultimateduels.player</td><td><span class="badge default">true</span></td><td>Standard player bundle. Grants all ultimateduels.* player nodes.</td></tr>
+          <tr><td>ultimateduels.duel</td><td><span class="badge default">true</span></td><td>Send and accept duel requests.</td></tr>
+          <tr><td>ultimateduels.queue</td><td><span class="badge default">true</span></td><td>Join queues.</td></tr>
+          <tr><td>ultimateduels.party</td><td><span class="badge default">true</span></td><td>Use party system.</td></tr>
+          <tr><td>ultimateduels.ffa</td><td><span class="badge default">true</span></td><td>Join FFA arenas.</td></tr>
+          <tr><td>ultimateduels.spectate</td><td><span class="badge default">true</span></td><td>Spectate duels.</td></tr>
+          <tr><td>ultimateduels.stats</td><td><span class="badge default">true</span></td><td>View own statistics.</td></tr>
+          <tr><td>ultimateduels.settings</td><td><span class="badge default">true</span></td><td>Access settings menu.</td></tr>
+          <tr><td>ultimateduels.kit.custom</td><td><span class="badge default">true</span></td><td>Create and edit personal kit layouts.</td></tr>
+          <tr><td>ultimateduels.kiteditor</td><td><span class="badge default">true</span></td><td>Use /kiteditor.</td></tr>
+          <tr><td>ultimateduels.lobby</td><td><span class="badge default">true</span></td><td>Use /lobby to return to lobby.</td></tr>
+          <tr><td>ultimateduels.ping</td><td><span class="badge default">true</span></td><td>Use /ping.</td></tr>
+          <tr><td>ultimateduels.language</td><td><span class="badge default">true</span></td><td>Use /language.</td></tr>
+          <tr><td>ultimateduels.leaderboard</td><td><span class="badge default">true</span></td><td>Use /leaderboard.</td></tr>
+          <tr><td>ultimateduels.history</td><td><span class="badge default">true</span></td><td>View match history.</td></tr>
+          <tr><td>ultimateduels.elo</td><td><span class="badge default">true</span></td><td>View ELO rating.</td></tr>
+          <tr><td>ultimateduels.vip</td><td><span class="badge op">false</span></td><td>VIP bundle. Includes ultimateduels.player plus priority queue and extras.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- PLACEHOLDERS -->
+  <section id="placeholders">
+    <h2>PlaceholderAPI</h2>
+    <p>These placeholders are available when PlaceholderAPI is installed.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Placeholder</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>%ultimateduels_kills%</td><td>Total kills (all time).</td></tr>
+          <tr><td>%ultimateduels_deaths%</td><td>Total deaths.</td></tr>
+          <tr><td>%ultimateduels_kd%</td><td>Kill/death ratio.</td></tr>
+          <tr><td>%ultimateduels_wins%</td><td>Total match wins.</td></tr>
+          <tr><td>%ultimateduels_losses%</td><td>Total match losses.</td></tr>
+          <tr><td>%ultimateduels_streak%</td><td>Current win streak.</td></tr>
+          <tr><td>%ultimateduels_best_streak%</td><td>Best win streak ever.</td></tr>
+          <tr><td>%ultimateduels_elo%</td><td>Current ELO rating.</td></tr>
+          <tr><td>%ultimateduels_queue_count%</td><td>Number of players currently in queue.</td></tr>
+          <tr><td>%ultimateduels_fighting_count%</td><td>Number of players currently in a match.</td></tr>
+          <tr><td>%ultimateduels_in_duel%</td><td><code>true</code> if the player is in a duel, <code>false</code> otherwise.</td></tr>
+          <tr><td>%ultimateduels_in_queue%</td><td><code>true</code> if the player is in queue.</td></tr>
+          <tr><td>%ultimateduels_current_kit%</td><td>Kit name if the player is in a duel, empty otherwise.</td></tr>
+          <tr><td>%ultimateduels_party_size%</td><td>Number of players in the player's current party.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ARENA TYPES -->
+  <section id="arena-types">
+    <h2>Arena Types</h2>
+    <p>Specified when running <code>/arena create &lt;name&gt; [type]</code>. The type is informational and used for kit compatibility filtering — it does not change gameplay mechanics directly.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Type</th><th>Description</th></tr></thead>
+        <tbody>
+          <tr><td>DUEL_1V1</td><td>Standard 1v1 duel arena.</td></tr>
+          <tr><td>DUEL_2V2</td><td>2v2 team duel.</td></tr>
+          <tr><td>DUEL_3V3</td><td>3v3 team duel.</td></tr>
+          <tr><td>PARTY</td><td>Party vs Party arena.</td></tr>
+          <tr><td>FFA</td><td>Free-for-all arena (managed via /ffaadmin, not /arena).</td></tr>
+          <tr><td>SUMO</td><td>Sumo-style arena — typically used with a kit that has no armor or weapons.</td></tr>
+          <tr><td>BOXING</td><td>Boxing-style arena.</td></tr>
+          <tr><td>BRIDGE</td><td>Bridge / Bedwars-style arena where block placing is important.</td></tr>
+          <tr><td>BUILD_UHC</td><td>UHC-style arena with block placing and breaking enabled.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- KNOWN BUGS -->
+  <section id="known-bugs">
+    <h2>Known Bugs</h2>
+
+    <div class="bug-card">
+      <div class="bug-title">🔮 End Crystals cannot be placed in Crystal PvP duels</div>
+      <div class="bug-body">
+        When a player tries to place an End Crystal during a match, nothing happens. End Crystals are entities, not blocks — they fire <code>EntityPlaceEvent</code> rather than <code>BlockPlaceEvent</code>. The plugin's <code>BlockProtectionListener</code> only handles <code>BlockPlaceEvent</code>, so crystal placement is never explicitly allowed, causing it to fail silently.
+        <br><br>
+        There is <strong>no config option</strong> to fix this — it requires a code change to <code>BlockProtectionListener</code> to add an <code>EntityPlaceEvent</code> handler.
+      </div>
+      <div class="bug-workaround">
+        <strong>Workaround:</strong> Write a companion Skript or small plugin that listens for <code>EntityPlaceEvent</code> and allows it when the player is in an active UltimateDuels match. Alternatively, report this to the plugin author (geturplugins) and request <code>EntityPlaceEvent</code> support be added.
+      </div>
+    </div>
+
+    <div class="bug-card">
+      <div class="bug-title">🏗️ Block placing requires two flags to both be true</div>
+      <div class="bug-body">
+        For players to place blocks in an arena, <strong>both</strong> the kit's <code>allow-building</code> flag AND the arena's block place permission (set via <code>/arena setblockplace &lt;name&gt; true</code>) must be enabled. If only one is set, placing is denied with no error message to the player.
+      </div>
+      <div class="bug-workaround">
+        <strong>Fix:</strong> Run both <code>/arena setblockplace &lt;arena&gt; true</code> and enable <code>allow-building</code> on the kit via <code>/kit edit &lt;kit&gt;</code>.
+      </div>
+    </div>
+
+    <div class="bug-card">
+      <div class="bug-title">📦 Players can only break blocks they personally placed</div>
+      <div class="bug-body">
+        Even with block breaking enabled, players can only break blocks they placed during that match. Any pre-existing arena block cannot be broken. This is intentional arena protection behaviour, but may surprise players on build-style kits.
+      </div>
+      <div class="bug-workaround">
+        <strong>Note:</strong> This is by design. All placed blocks are tracked per-match and cleaned up automatically when the match ends.
+      </div>
+    </div>
+
+  </section>
+
+</main>
+</div>
+
+</body>
+</html>
